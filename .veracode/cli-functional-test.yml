@@ -1,0 +1,13 @@
+name: EnterpriseCOBOLv6.3
+testcases:
+  - name: Package EnterpriseCOBOLv6.3 repo
+    steps:
+      - type: exec
+        script: |
+          cd ../
+          {{.script-path}}/bin/veracode package --source . --type directory --output .veracode/output/auto --trust
+        assertions:
+          - result.code ShouldEqual 0
+          - result.timeseconds ShouldBeLessThan 120
+          - result.systemout ShouldContainSubstring "[GenericPackager-Cobol] Packaging succeeded for the path"
+          - result.systemout ShouldContainSubstring "Successfully created 1 artifact(s)."
