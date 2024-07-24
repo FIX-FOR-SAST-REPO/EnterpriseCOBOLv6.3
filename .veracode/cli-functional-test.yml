@@ -9,5 +9,5 @@ testcases:
         assertions:
           - result.code ShouldEqual 0
           - result.timeseconds ShouldBeLessThan 120
-          - result.systemout ShouldContainSubstring "[GenericPackager-Cobol] Packaging succeeded for the path"
+          - result.systemout ShouldContainSubstring "[GenericPackagerCobol] Packaging succeeded for the path"
           - result.systemout ShouldContainSubstring "Successfully created 1 artifact(s)."
