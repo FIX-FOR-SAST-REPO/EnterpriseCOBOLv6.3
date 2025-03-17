@@ -2,7 +2,6 @@ name: EnterpriseCOBOLv6.3
 testcases:
   - name: Package EnterpriseCOBOLv6.3 repo
     steps:
-      - type: exec
       - script: |
           apt-get update && apt-get install -y unzip
           cd ../
