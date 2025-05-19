@@ -2,12 +2,25 @@ name: EnterpriseCOBOLv6.3
 testcases:
   - name: Package EnterpriseCOBOLv6.3 repo
     steps:
-      - type: exec
-        script: |
+      - script: |
+          apt-get update && apt-get install -y unzip
           cd ../
-          {{.script-path}}/bin/veracode package --source . --type directory --output .veracode/output/auto --trust
+          veracode package --source . --type directory --output .veracode/output/auto --trust
         assertions:
           - result.code ShouldEqual 0
           - result.timeseconds ShouldBeLessThan 120
           - result.systemout ShouldContainSubstring "[GenericPackagerCobol] Packaging succeeded for the path"
+          - result.systemout ShouldContainSubstring ".veracode/output/auto/veracode-auto-pack-EnterpriseCOBOLv6-cobol.zip"
           - result.systemout ShouldContainSubstring "Successfully created 1 artifact(s)."
+
+
+      - type: check-zip-count
+        zip-file: "veracode-auto-pack-EnterpriseCOBOLv6-cobol.zip"
+        assertions:
+          - result.zip-file.count ShouldEqual 43
+
+      - type: check-zip-contents
+        zip-file: "veracode-auto-pack-EnterpriseCOBOLv6-cobol.zip"
+        assertions:
+          - result.zip-file.difference ShouldBeEmpty
+
